@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Learning Resources – CYBERLY{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Cybersecurity Learning Resources</h1>
+        <p class="section-subtitle">Master the fundamentals, stay safe online, and test your knowledge.</p>
+      </div>
+    </div>
+
+    {% for group_name, items in grouped_resources.items() %}
+    <div style="margin-bottom:2.75rem;">
+      <h2 style="font-size:1.35rem;margin-bottom:1rem;color:var(--accent-blue);">{{ group_name }}</h2>
+      <div class="resource-grid">
+        {% for item in items %}
+        <div class="resource-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <h3>{{ item.title }}</h3>
+            <span class="badge badge-{{ item.level|lower }}">{{ item.level }}</span>
+          </div>
+          <p>{{ item.content }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="quiz-card" id="quiz">
+      <h2 style="font-size:1.5rem;margin-bottom:0.4rem;">🧠 Cybersecurity Awareness Quiz</h2>
+      <p style="color:var(--text-secondary);margin-bottom:1.75rem;">Test your understanding of phishing, passwords, malware, and safe browsing.</p>
+
+      <form id="awareness-quiz">
+        <div class="quiz-question">
+          <p><strong>1. Which of the following is the strongest password practice?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q1" value="a"> Using your birth date and name</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="b"> Using 12+ unique characters with letters, numbers, and symbols</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="c"> Reusing one strong password for every website</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>2. What is the safest action when you receive an urgent email asking for your OTP?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q2" value="a"> Reply with the OTP immediately</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="b"> Click the link inside the email to check</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="c"> Ignore the link and verify directly through the official app or website</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>3. What does HTTPS in a website URL indicate?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q3" value="a"> Data sent between your browser and the site is encrypted</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="b"> The website can never be a phishing site</label>
+            <label class="quiz-option"><input type="radio" name="q3" value="c"> Your device is completely immune to malware</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p><strong>4. Which security feature adds a second verification step after your password?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q4" value="a"> Incognito Mode</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="b"> Two-Factor Authentication (2FA)</label>
+            <label class="quiz-option"><input type="radio" name="q4" value="c"> Clearing browser cookies</label>
+          </div>
+        </div>
+
+        <div class="quiz-question" style="border-bottom:none;margin-bottom:1rem;">
+          <p><strong>5. How should you verify whether a downloaded file has been tampered with?</strong></p>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="q5" value="a"> Check if the filename looks normal</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="b"> Double-click and run it to see if it works</label>
+            <label class="quiz-option"><input type="radio" name="q5" value="c"> Compare its cryptographic hash (e.g., SHA-256) with the official value</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Quiz</button>
+        <div id="quiz-result"></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

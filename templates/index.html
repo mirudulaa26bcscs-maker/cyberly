@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}CYBERLY – Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">⚡ Centralized Cybersecurity Project Hub</div>
+    <h1>Discover, Learn &amp; Build <span class="gradient-text">Cybersecurity Projects</span></h1>
+    <p>
+      Welcome to CYBERLY — a modern platform for students, beginners, and cybersecurity enthusiasts
+      to explore 20 structured projects, understand real-world scopes, and master online safety.
+    </p>
+    <form class="hero-search" action="{{ url_for('projects') }}" method="GET">
+      <input type="text" name="q" placeholder="Search projects by title, keyword, or technology (e.g., phishing, AI, encryption)..." aria-label="Search projects">
+      <button type="submit" class="btn btn-primary">Search Projects</button>
+    </form>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ total_projects }}</div>
+        <div class="stat-label">Curated Projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ total_categories }}</div>
+        <div class="stat-label">Core Categories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ total_resources }}</div>
+        <div class="stat-label">Learning Guides</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Beginner Friendly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Project Categories</h2>
+        <p class="section-subtitle">Browse projects organized into four focused cybersecurity domains.</p>
+      </div>
+      <a href="{{ url_for('projects') }}" class="btn btn-secondary btn-sm">View All Projects &rarr;</a>
+    </div>
+    <div class="category-grid">
+      {% for cat in categories %}
+      <a href="{{ url_for('projects', category=cat.id) }}" class="category-card">
+        <div class="category-icon">{{ cat.icon }}</div>
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.description }}</p>
+        <span class="category-count">{{ cat.project_count }} Projects &rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured Cybersecurity Projects</h2>
+        <p class="section-subtitle">Popular hands-on project ideas to kick off your portfolio.</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+      {% for p in featured_projects %}
+      <article class="project-card">
+        <div class="project-meta">
+          <span class="project-id">{{ p.project_code }}</span>
+          <span class="badge badge-{{ p.difficulty|lower }}">{{ p.difficulty }}</span>
+        </div>
+        <div class="project-category-tag">{{ p.category_name }}</div>
+        <h3><a href="{{ url_for('project_detail', project_id=p.id) }}">{{ p.title }}</a></h3>
+        <p>{{ p.description }}</p>
+        <div class="tech-tags">
+          {% for tech in p.technologies.split(',')[:3] %}
+            <span class="tech-tag">{{ tech.strip() }}</span>
+          {% endfor %}
+        </div>
+        <a href="{{ url_for('project_detail', project_id=p.id) }}" class="btn btn-secondary btn-sm">View Details &rarr;</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Recently Added Projects</h2>
+        <p class="section-subtitle">Explore the latest advanced cybersecurity concepts added to CYBERLY.</p>
+      </div>
+    </div>
+    <div class="projects-grid">
+      {% for p in recent_projects %}
+      <article class="project-card">
+        <div class="project-meta">
+          <span class="project-id">{{ p.project_code }}</span>
+          <span class="badge badge-{{ p.difficulty|lower }}">{{ p.difficulty }}</span>
+        </div>
+        <div class="project-category-tag">{{ p.category_name }}</div>
+        <h3><a href="{{ url_for('project_detail', project_id=p.id) }}">{{ p.title }}</a></h3>
+        <p>{{ p.description }}</p>
+        <div class="tech-tags">
+          {% for tech in p.technologies.split(',')[:3] %}
+            <span class="tech-tag">{{ tech.strip() }}</span>
+          {% endfor %}
+        </div>
+        <a href="{{ url_for('project_detail', project_id=p.id) }}" class="btn btn-secondary btn-sm">View Details &rarr;</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

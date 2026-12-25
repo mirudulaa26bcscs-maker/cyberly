@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}About – CYBERLY{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="detail-hero">
+      <div class="hero-badge">About Our Platform</div>
+      <h1>Building the Next Generation of <span class="gradient-text">Cyber Defenders</span></h1>
+      <p>
+        CYBERLY is a centralized cybersecurity project discovery and learning platform built for students,
+        beginners, and enthusiasts. It brings together 20 structured, practical cybersecurity project ideas
+        alongside essential learning guides in one clean, modern dashboard.
+      </p>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource-card">
+        <h3>🎯 Our Purpose</h3>
+        <p>
+          Many beginners struggle to find well-scoped cybersecurity project ideas that balance theory with
+          practical implementation. CYBERLY eliminates that gap by documenting clear objectives, scopes,
+          key features, technologies, and expected outcomes for every project.
+        </p>
+      </div>
+      <div class="resource-card">
+        <h3>🔭 Our Vision</h3>
+        <p>
+          To empower every student and enthusiast to progress from basic cybersecurity awareness to
+          building intelligent, real-world defensive tools in web security, threat detection, cloud security,
+          and AI-driven cyber defense.
+        </p>
+      </div>
+      <div class="resource-card">
+        <h3>🛡️ Why Cybersecurity Matters</h3>
+        <p>
+          With phishing, ransomware, weak credentials, and data breaches rising worldwide, practical
+          cybersecurity literacy is essential. Hands-on projects help learners understand how attacks work
+          and how to engineer resilient systems.
+        </p>
+      </div>
+      <div class="resource-card">
+        <h3>⚙️ Platform Architecture</h3>
+        <p>
+          Built with a responsive HTML5, CSS3, and JavaScript frontend powered by a Python Flask backend
+          and SQLite database. CYBERLY uses parameterized SQL queries, secure password hashing, session
+          management, and input validation throughout.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="{{ url_for('projects') }}" class="btn btn-primary">Explore All 20 Projects &rarr;</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

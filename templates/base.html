@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CYBERLY – Cybersecurity Project Discovery & Learning Platform{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="brand">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <span class="brand-text">CYBERLY</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Dashboard</a></li>
+        <li><a href="{{ url_for('projects') }}" class="{% if request.endpoint in ('projects', 'project_detail') %}active{% endif %}">Projects</a></li>
+        <li><a href="{{ url_for('resources') }}" class="{% if request.endpoint == 'resources' %}active{% endif %}">Learning Resources</a></li>
+        <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        {% if session.get('user_name') %}
+          <span class="nav-user">Hi, {{ session.get('user_name') }}</span>
+          <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Logout</a>
+        {% else %}
+          <a href="{{ url_for('auth') }}" class="btn btn-primary btn-sm">Sign In</a>
+        {% endif %}
+      </div>
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>CYBERLY</strong> — Centralized Cybersecurity Project Discovery &amp; Learning Platform</p>
+      <p style="margin-top:0.35rem;">Explore 20 curated cybersecurity projects across 4 core domains.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

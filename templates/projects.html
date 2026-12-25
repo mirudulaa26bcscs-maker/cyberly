@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Project Catalogue – CYBERLY{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Cybersecurity Project Catalogue</h1>
+        <p class="section-subtitle" id="result-count">Showing {{ projects|length }} project{% if projects|length != 1 %}s{% endif %}</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="filter-search" class="input" value="{{ query }}" placeholder="Search by title, keyword, or technology..." aria-label="Search projects">
+      <select id="filter-category" class="select" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if selected_category == cat.id|string %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <select id="filter-difficulty" class="select" aria-label="Filter by difficulty">
+        <option value="">All Difficulties</option>
+        <option value="Beginner" {% if selected_difficulty == 'Beginner' %}selected{% endif %}>Beginner</option>
+        <option value="Intermediate" {% if selected_difficulty == 'Intermediate' %}selected{% endif %}>Intermediate</option>
+        <option value="Advanced" {% if selected_difficulty == 'Advanced' %}selected{% endif %}>Advanced</option>
+      </select>
+      <button type="button" id="filter-reset" class="btn btn-secondary">Reset</button>
+    </div>
+
+    <div class="projects-grid" id="projects-results">
+      {% if projects %}
+        {% for p in projects %}
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="project-id">{{ p.project_code }}</span>
+            <span class="badge badge-{{ p.difficulty|lower }}">{{ p.difficulty }}</span>
+          </div>
+          <div class="project-category-tag">{{ p.category_name }}</div>
+          <h3><a href="{{ url_for('project_detail', project_id=p.id) }}">{{ p.title }}</a></h3>
+          <p>{{ p.description }}</p>
+          <div class="tech-tags">
+            {% for tech in p.technologies.split(',')[:3] %}
+              <span class="tech-tag">{{ tech.strip() }}</span>
+            {% endfor %}
+          </div>
+          <a href="{{ url_for('project_detail', project_id=p.id) }}" class="btn btn-secondary btn-sm">View Details &rarr;</a>
+        </article>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">
+          <h3>No matching projects found</h3>
+          <p>Try adjusting your search keywords, category, or difficulty level.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
